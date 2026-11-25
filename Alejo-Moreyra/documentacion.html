@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación del proyecto · Arsenal Barbershop</title>
+  <meta name="description" content="Documentación del TP: estructura de la entrega, modelo de datos, flujo JSON a DOM, CRUD y guía de defensa oral.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar"></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">AB</span>
+        <span>
+          <span class="brand-name">Arsenal</span>
+          <span class="brand-sub">Barbershop</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="catalogo.html">Catálogo</a>
+        <a href="index.html#perfiles">Perfiles</a>
+        <a href="index.html#local">El local</a>
+        <a href="documentacion.html" aria-current="page">Documentación</a>
+      </nav>
+      <a class="btn-ghost" href="panel.html">Panel ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="section-kicker">Documentación</p>
+        <h1>Arsenal Barbershop</h1>
+        <p>Qué es el proyecto, cómo está armado, qué datos guarda y cómo se defiende en la exposición.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <article class="doc">
+
+        <h2>1. El proyecto</h2>
+        <p>
+          Arsenal Barbershop es el sitio de un local de insumos de barbería en Puerto Madryn. Muestra
+          un catálogo de herramientas y productos de cuidado con precio, marca y stock, y suma un
+          <strong>panel de administración</strong> donde el dueño del local gestiona el inventario:
+          agrega artículos nuevos, edita los existentes y elimina los que ya no vende.
+        </p>
+        <p>
+          La consigna de ingeniería inversa pide tomar un sitio de referencia y reconstruirlo con
+          identidad propia. Acá se mantuvo la lógica de un ecommerce de barbería (catálogo filtrable
+          y ficha de producto), se cambió la estética a blanco, rojo y negro con tipografía de alto
+          impacto, y se agregó la parte de gestión con datos reales.
+        </p>
+
+        <h2>2. Estructura de la entrega</h2>
+        <ul>
+          <li><code>index.html</code> — página principal: hero, servicios, catálogo, perfiles, local y pie.</li>
+          <li><code>catalogo.html</code> — catálogo completo con filtros por rubro y búsqueda por nombre o marca.</li>
+          <li><code>panel.html</code> — panel de inventario: métricas, tabla, alta de artículos y JSON.</li>
+          <li><code>documentacion.html</code> — este documento.</li>
+          <li><code>styles.css</code> — hoja de estilos compartida por todas las páginas.</li>
+          <li><code>script.js</code> — lógica de filtros y búsqueda del catálogo.</li>
+          <li><code>productos.json</code> — el JSON propio con los ocho artículos y sus campos.</li>
+        </ul>
+        <p>
+          Las páginas se abren directamente con doble clic, sin servidor. En la versión publicada, la
+          misma tienda y el mismo panel funcionan con base de datos y las altas, ediciones y bajas se
+          guardan de verdad.
+        </p>
+
+        <h2>3. Modelo de datos</h2>
+        <p>Cada artículo es un objeto con estos campos:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">nombre</td><td>texto</td><td>Nombre comercial del artículo (obligatorio).</td></tr>
+              <tr><td class="num">categoria</td><td>lista cerrada</td><td>Máquinas, Tijeras y navajas, Capas y descartables, Cuidado y afeitado, Sillones y equipamiento.</td></tr>
+              <tr><td class="num">marca</td><td>texto</td><td>Marca del artículo.</td></tr>
+              <tr><td class="num">precio</td><td>número</td><td>Precio de venta en pesos argentinos (obligatorio).</td></tr>
+              <tr><td class="num">stock</td><td>número</td><td>Unidades disponibles (obligatorio).</td></tr>
+              <tr><td class="num">imagen</td><td>URL</td><td>Dirección de la foto del artículo.</td></tr>
+              <tr><td class="num">descripcion</td><td>texto largo</td><td>Detalle técnico y comercial.</td></tr>
+              <tr><td class="num">destacado</td><td>booleano</td><td>Si se muestra con la etiqueta «Pro» en el catálogo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Flujo de datos: JSON → JS → DOM</h2>
+        <p>
+          El sitio trabaja en tres capas. Primero los datos, después la lógica y al final la vista.
+          Esta separación es lo que permite cambiar el contenido sin tocar el diseño.
+        </p>
+
+        <h3>Capa 1 · Datos (JSON)</h3>
+        <p>
+          El inventario vive en <code>productos.json</code>: un objeto con la tienda y un arreglo
+          <code>productos</code>. Cada elemento tiene los campos de la tabla anterior. En la versión
+          publicada, la misma estructura la devuelve el endpoint <code>/api/productos</code>.
+        </p>
+
+        <h3>Capa 2 · Lógica (JS)</h3>
+        <p>
+          El script lee los datos, los recorre y decide qué mostrar. Ejemplo del recorrido completo:
+        </p>
+        <pre><code>// 1. Traer los datos
+const respuesta = await fetch("productos.json");
+const { productos } = await respuesta.json();
+
+// 2. Filtrar los destacados
+const destacados = productos.filter(p =&gt; p.destacado);
+
+// 3. Construir la vista
+const contenedor = document.querySelector("#catalogo");
+contenedor.innerHTML = destacados.map(p =&gt; `
+  &lt;article class="card"&gt;
+    &lt;h3&gt;${p.nombre}&lt;/h3&gt;
+    &lt;p&gt;$ ${p.precio}&lt;/p&gt;
+  &lt;/article&gt;
+`).join("");</code></pre>
+        <p>
+          En <code>script.js</code> la misma idea se aplica a los filtros: se leen las tarjetas del
+          DOM, se comparan contra el rubro activo y el texto buscado, y se ocultan las que no coinciden.
+          El contador «N de 8 artículos» se recalcula en cada búsqueda.
+        </p>
+
+        <h3>Capa 3 · Vista (DOM)</h3>
+        <p>
+          El resultado es HTML: cada artículo se convierte en una tarjeta con imagen, etiqueta de
+          rubro, marca, nombre, precio y stock. Las fichas muestran la descripción técnica completa.
+        </p>
+
+        <div class="note">
+          <strong>Idea para la exposición:</strong> abrí el archivo <code>productos.json</code>, cambiá
+          el precio de un artículo y volvé a abrir el catálogo. Los datos son los mismos en todos lados
+          porque la vista se genera a partir de ellos.
+        </div>
+
+        <h2>5. CRUD</h2>
+        <p>El panel de administración resuelve las cuatro operaciones sobre el inventario:</p>
+        <ul>
+          <li><strong>Crear (C):</strong> formulario con nombre, categoría, marca, precio, stock, imagen, descripción y destacado. Valida los obligatorios antes de guardar. En <code>panel.html</code> el alta funciona y se guarda en el navegador; en la aplicación se guarda en la base de datos.</li>
+          <li><strong>Leer (R):</strong> tabla con todos los artículos y métricas arriba: cantidad, valor de inventario, artículos sin stock y categorías usadas. Es la vista de <code>panel.html</code>.</li>
+          <li><strong>Editar (U):</strong> se abre el mismo formulario con los datos cargados y se guardan los cambios sobre el artículo elegido.</li>
+          <li><strong>Eliminar (D):</strong> pide confirmación con el nombre del artículo antes de borrarlo.</li>
+        </ul>
+        <p>
+          Cada operación muestra un aviso de resultado y refresca el listado, así el panel y el
+          catálogo nunca quedan desfasados.
+        </p>
+
+        <h2>6. Decisiones de diseño</h2>
+        <ul>
+          <li><strong>Paleta:</strong> negro para las superficies de marca, rojo para la acción y blanco para el contenido. Un solo acento fuerte evita ruido visual.</li>
+          <li><strong>Tipografías:</strong> Syncopate en títulos (geométrica, de alto impacto), Inter en textos y JetBrains Mono en precios, etiquetas y datos numéricos.</li>
+          <li><strong>Bordes rectos:</strong> sin esquinas redondeadas, para un tono industrial y profesional.</li>
+          <li><strong>Jerarquía:</strong> el precio y el stock están siempre en el mismo lugar de cada tarjeta, para comparar rápido.</li>
+        </ul>
+
+        <h2>7. Guía de defensa oral</h2>
+
+        <h3>¿Cuál es la lógica del sitio de referencia y qué mantuviste?</h3>
+        <p>
+          La estructura de un ecommerce: propuesta de valor arriba, catálogo con filtros, ficha de
+          producto y datos de contacto. Se mantuvo la arquitectura de navegación y se reemplazó la
+          identidad visual por una propia.
+        </p>
+
+        <h3>¿Dónde están los datos y cómo llegan a la pantalla?</h3>
+        <p>
+          En <code>productos.json</code>. El script los lee, los recorre con <code>map</code> o
+          <code>filter</code> y arma el HTML de cada tarjeta. El navegador no sabe nada del inventario
+          hasta que ese recorrido termina.
+        </p>
+
+        <h3>¿Cómo funciona el filtro?</h3>
+        <p>
+          Cada tarjeta declara su rubro en un atributo <code>data-categoria</code>. Al tocar un botón
+          se guarda el rubro activo, se recorren las tarjetas y se oculta la que no coincide con el
+          rubro o con el texto del buscador. Todo ocurre en el navegador, sin recargar la página.
+        </p>
+
+        <h3>¿Qué pasa si borro un artículo?</h3>
+        <p>
+          En el panel de la versión publicada se pide confirmación, se elimina el registro de la base
+          de datos y el listado y el JSON se actualizan en el momento.
+        </p>
+
+        <h3>¿Qué validaciones tiene el formulario?</h3>
+        <p>
+          Nombre, categoría, precio y stock son obligatorios; precio y stock se guardan como números y
+          la categoría solo admite los cinco rubros del listado. La imagen es opcional pero muestra
+          vista previa.
+        </p>
+
+        <h3>¿Qué mejorarías?</h3>
+        <p>
+          Carrito y pago online, alta de usuarios para separar el panel del catálogo público, y carga
+          de imágenes desde el propio panel en lugar de pegar una URL.
+        </p>
+
+        <h2>8. Enlaces útiles</h2>
+        <ul>
+          <li><a href="index.html" style="text-decoration:underline">Portada</a></li>
+          <li><a href="catalogo.html" style="text-decoration:underline">Catálogo completo</a></li>
+          <li><a href="panel.html" style="text-decoration:underline">Panel de inventario</a></li>
+          <li><a href="productos.json" style="text-decoration:underline">JSON de productos</a></li>
+        </ul>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">AB</span>
+            <span>
+              <span class="brand-name">Arsenal</span>
+              <span class="brand-sub">Barbershop</span>
+            </span>
+          </a>
+          <p class="footer-about">Herramientas profesionales para cada corte. Insumos de barbería con stock real y asesoramiento en Puerto Madryn.</p>
+        </div>
+        <div>
+          <h4>Tienda</h4>
+          <a href="catalogo.html">Catálogo completo</a>
+          <a href="index.html#perfiles">Perfiles</a>
+          <a href="index.html#local">El local</a>
+        </div>
+        <div>
+          <h4>Sistema</h4>
+          <a href="panel.html">Panel de inventario</a>
+          <a href="productos.json">JSON de productos</a>
+          <a href="documentacion.html">Documentación</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a href="https://wa.me/5492804722947?text=Hola%20Arsenal%20Barbershop%2C%20quiero%20consultar%20por%20un%20art%C3%ADculo" target="_blank" rel="noreferrer">WhatsApp +54 280 472-2947</a>
+          <a href="index.html#local">Av Roca 123, Puerto Madryn</a>
+          <span class="line">Lun a Sáb · 9:00 a 19:00</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Arsenal Barbershop · TP de Ingeniería Inversa</span>
+        <span>HTML · CSS · JS · JSON</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
