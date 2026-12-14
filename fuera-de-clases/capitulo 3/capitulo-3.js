@@ -139,6 +139,177 @@
 
   actualizarInflacion();
 
+  /* ---------- 1.b Gráficos del bloque 3.3 (plazo fijo vs. compuesto) ---------- */
+
+  // Gráfico TNA vs. TEA (capitalización mensual, n = 12)
+  const canvasTnaTea = document.getElementById('grafico-tna-tea');
+  if (canvasTnaTea && typeof Chart !== 'undefined') {
+    new Chart(canvasTnaTea, {
+      type: 'bar',
+      data: {
+        labels: ['TNA 30%', 'TNA 40%', 'TNA 50%', 'TNA 60%'],
+        datasets: [
+          {
+            label: 'TNA anunciada (%)',
+            data: [30, 40, 50, 60],
+            backgroundColor: '#c9c9c9'
+          },
+          {
+            label: 'TEA real con capitalización mensual (%)',
+            data: [34.49, 48.21, 63.2, 79.59],
+            backgroundColor: '#0b6e4f'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 14 } } },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return ctx.dataset.label + ': ' +
+                  ctx.parsed.y.toFixed(2).replace('.', ',') + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { callback: function (v) { return v + '%'; } }
+          }
+        }
+      }
+    });
+  }
+
+  // Gráfico interés simple vs. interés compuesto a 10 años
+  const canvasSimple = document.getElementById('grafico-simple-compuesto');
+  if (canvasSimple && typeof Chart !== 'undefined') {
+    const capital = 100000;
+    const tasa = 0.4;
+    const etiquetas = [];
+    const simple = [];
+    const compuesto = [];
+
+    for (let anio = 0; anio <= 10; anio++) {
+      etiquetas.push('Año ' + anio);
+      simple.push(Math.round(capital + capital * tasa * anio));
+      compuesto.push(Math.round(capital * Math.pow(1 + tasa, anio)));
+    }
+
+    new Chart(canvasSimple, {
+      type: 'line',
+      data: {
+        labels: etiquetas,
+        datasets: [
+          {
+            label: 'Interés simple (sin reinvertir)',
+            data: simple,
+            borderColor: '#f4a261',
+            backgroundColor: 'rgba(244, 162, 97, 0.12)',
+            tension: 0.2,
+            pointRadius: 2,
+            fill: false
+          },
+          {
+            label: 'Interés compuesto (TEA 40%)',
+            data: compuesto,
+            borderColor: '#0b6e4f',
+            backgroundColor: 'rgba(11, 110, 79, 0.12)',
+            tension: 0.2,
+            pointRadius: 2,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 14 } } },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return ctx.dataset.label + ': ' +
+                  formatoPesos.format(ctx.parsed.y);
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              callback: function (v) { return formatoPesos.format(v); }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Gráfico comparación a 12 meses con línea de break-even
+  const canvasComparacion = document.getElementById('grafico-comparacion');
+  if (canvasComparacion && typeof Chart !== 'undefined') {
+    new Chart(canvasComparacion, {
+      data: {
+        labels: [
+          'Plazo fijo TNA 40% (renovado)',
+          'Alternativa TEA 40%',
+          'Alternativa TEA 45%',
+          'Alternativa TEA 50%'
+        ],
+        datasets: [
+          {
+            type: 'bar',
+            label: 'Monto final con $100.000 a 12 meses',
+            data: [148213, 140000, 145000, 150000],
+            backgroundColor: ['#0b6e4f', '#c9c9c9', '#1d4e89', '#f4a261']
+          },
+          {
+            type: 'line',
+            label: 'Break-even: TEA ~48,2% ($148.213)',
+            data: [148213, 148213, 148213, 148213],
+            borderColor: '#c0392b',
+            borderDash: [6, 6],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false,
+            tension: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 13 } } },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return ctx.dataset.label + ': ' +
+                  formatoPesos.format(ctx.parsed.y);
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 130000,
+            ticks: {
+              callback: function (v) { return formatoPesos.format(v); }
+            }
+          }
+        }
+      }
+    });
+  }
+
   /* ---------- 2. Calculadora de rendimiento diario ---------- */
 
   const btnRendimiento = document.getElementById('btn-rendimiento');
@@ -173,6 +344,87 @@
 
   if (btnRendimiento) btnRendimiento.addEventListener('click', mostrarRendimiento);
   mostrarRendimiento();
+
+  /* ---------- 2.b Convertidor TNA → TEA ---------- */
+
+  const btnTea = document.getElementById('btn-tea');
+  const resTea = document.getElementById('res-tea');
+
+  function calcularTea() {
+    if (!resTea) return;
+    const tna = leerNumero('tea-tna', 0);
+    const n = Math.max(1, Math.round(leerNumero('tea-n', 12)));
+
+    if (tna <= 0) {
+      resTea.innerHTML = 'Ingresá una TNA mayor a cero.';
+      return;
+    }
+
+    const tea = (Math.pow(1 + tna / 100 / n, n) - 1) * 100;
+
+    resTea.innerHTML =
+      'Una TNA del <strong>' + tna.toLocaleString('es-AR') +
+      '%</strong> con <strong>' + n +
+      '</strong> capitalizaciones por año equivale a una TEA de aproximadamente <strong>' +
+      tea.toFixed(2).replace('.', ',') + '%</strong>. ' +
+      'Esa es la tasa que tenés que usar para comparar con otras inversiones.';
+  }
+
+  if (btnTea) btnTea.addEventListener('click', calcularTea);
+
+  /* ---------- 2.c Comparador plazo fijo vs. alternativa ---------- */
+
+  const btnComparar = document.getElementById('btn-comparar');
+  const resComparar = document.getElementById('res-comparar');
+
+  function compararPlazoFijo() {
+    if (!resComparar) return;
+    const capital = leerNumero('comp-capital', 0);
+    const tna = leerNumero('comp-tna', 0);
+    const tea = leerNumero('comp-tea', 0);
+    const meses = Math.max(1, Math.round(leerNumero('comp-meses', 12)));
+
+    if (capital <= 0 || tna <= 0 || tea <= 0) {
+      resComparar.innerHTML =
+        'Completá el capital, la TNA del plazo fijo y la TEA de la alternativa.';
+      return;
+    }
+
+    const tem = tna / 100 / 12;
+    const vfPlazoFijo = capital * Math.pow(1 + tem, meses);
+    const vfAlternativa = capital * Math.pow(1 + tea / 100, meses / 12);
+    const diferencia = vfAlternativa - vfPlazoFijo;
+    const teaEquivalente = (Math.pow(1 + tna / 100 / 12, 12) - 1) * 100;
+
+    let texto = '';
+    texto +=
+      'Con <strong>' + formatoPesos.format(capital) + '</strong> a <strong>' +
+      meses + ' meses</strong>: ';
+    texto +=
+      'el plazo fijo (TNA ' + tna.toLocaleString('es-AR') +
+      '%, renovado cada mes) te daría aproximadamente <strong>' +
+      formatoPesos.format(Math.round(vfPlazoFijo)) +
+      '</strong> (equivale a una TEA de ' +
+      teaEquivalente.toFixed(2).replace('.', ',') + '%). ';
+    texto +=
+      'La alternativa con TEA ' + tea.toLocaleString('es-AR') +
+      '% te daría aproximadamente <strong>' +
+      formatoPesos.format(Math.round(vfAlternativa)) + '</strong>. ';
+
+    if (diferencia > 0) {
+      texto += '👉 Conviene la alternativa: ganarías ' +
+        formatoPesos.format(Math.round(diferencia)) + ' más.';
+    } else if (diferencia < 0) {
+      texto += '👉 Conviene el plazo fijo: ganarías ' +
+        formatoPesos.format(Math.round(Math.abs(diferencia))) + ' más.';
+    } else {
+      texto += '👉 Ambas opciones dan prácticamente lo mismo.';
+    }
+
+    resComparar.innerHTML = texto;
+  }
+
+  if (btnComparar) btnComparar.addEventListener('click', compararPlazoFijo);
 
   /* ---------- 3. Quiz autoevaluativo ---------- */
 
@@ -251,6 +503,50 @@
       ],
       correcta: 2,
       explicacion: 'La CNV regula el mercado de capitales y los fondos comunes de inversión. Verificar allí es el primer paso antes de depositar dinero.'
+    },
+    {
+      enunciado: '10. ¿Qué significa TNA?',
+      opciones: [
+        'Tasa Nominal Anual, que no incluye el efecto de la capitalización',
+        'Tasa Efectiva Anual, que ya incluye la capitalización',
+        'Tasa de interés compuesto mensual',
+        'Total de Nuevos Aportes'
+      ],
+      correcta: 0,
+      explicacion: 'La TNA es la tasa nominal que se anuncia. No incluye el efecto de la capitalización; para comparar de forma justa hay que pasarla a TEA.'
+    },
+    {
+      enunciado: '11. Si invertís $100.000 en un plazo fijo a 30 días con TNA 40% y renovás todos los meses durante un año, ¿qué pasa?',
+      opciones: [
+        'Ganás exactamente $40.000 en el año',
+        'Ganás más de $40.000 gracias a la capitalización mensual',
+        'Ganás menos de $40.000 porque el plazo fijo descuenta inflación',
+        'El banco te devuelve el capital sin intereses'
+      ],
+      correcta: 1,
+      explicacion: 'Al renovar mes a mes, los intereses generan nuevos intereses. La TNA 40% equivale a una TEA de ~48,2%, así que ganás más de $40.000.'
+    },
+    {
+      enunciado: '12. ¿Cuál es la fórmula correcta para convertir una TNA en TEA?',
+      opciones: [
+        'TEA = TNA ÷ 12',
+        'TEA = TNA × 12',
+        'TEA = (1 + TNA ÷ n)ⁿ − 1',
+        'TEA = TNA − inflación'
+      ],
+      correcta: 2,
+      explicacion: 'La TEA se obtiene capitalizando: TEA = (1 + TNA ÷ n)ⁿ − 1, donde n son las capitalizaciones por año (12 si es mensual).'
+    },
+    {
+      enunciado: '13. Un plazo fijo renovado con TNA 40% equivale a una TEA de ~48,2%. Si una alternativa ofrece TEA 45%, ¿cuál conviene?',
+      opciones: [
+        'La alternativa, porque 45% > 40%',
+        'El plazo fijo renovado, porque su TEA (~48,2%) es mayor que 45%',
+        'Son iguales',
+        'No se puede saber nunca'
+      ],
+      correcta: 1,
+      explicacion: 'Hay que comparar TEA contra TEA. La TEA del plazo fijo renovado (~48,2%) supera a la TEA 45% de la alternativa, así que conviene el plazo fijo.'
     }
   ];
 
@@ -344,7 +640,7 @@
     } else if (aciertos >= preguntas.length * 0.7) {
       mensaje += ' Muy bien. Repasá las explicaciones de las que fallaste.';
     } else {
-      mensaje += ' Releé las secciones 3.1 a 3.3 y volvé a intentarlo.';
+      mensaje += ' Releé las secciones 3.1 a 3.5 y volvé a intentarlo.';
     }
     if (puntajeEl) puntajeEl.textContent = mensaje;
   }
