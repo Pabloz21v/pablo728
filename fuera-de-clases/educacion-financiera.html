@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>
+      Manual de supervivencia financiera para empezar con el pie derecho
+    </title>
+    <meta
+      name="description"
+      content="Manual interactivo y autoguiado de educación financiera para jóvenes argentinos de 16 a 22 años. Aprendé a ahorrar, invertir y cuidar tu plata en criollo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B8%3C/text%3E%3C/svg%3E"
+    />
+   <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Barra de progreso de lectura -->
+    <div id="reading-progress"><div id="reading-progress-fill"></div></div>
+
+    <header class="topbar">
+      <button
+        id="menu-toggle"
+        class="icon-btn"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a href="#portada" class="brand">
+        <span class="logo-emoji">💸</span>
+        <span
+          >Manual de Supervivencia Financiera<span class="brand-sub"
+            >· Pie Derecho</span
+          ></span
+        >
+      </a>
+      <div class="topbar-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Cambiar entre modo soleado y modo oscuro"
+          title="Cambiar tema"
+        >
+          <svg
+            class="sun-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+            />
+          </svg>
+          <svg
+            class="moon-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="sidebar-overlay"></div>
+
+    <div class="app-shell">
+      <nav class="sidebar" id="sidebar" aria-label="Navegación de capítulos">
+        <div class="sidebar-head">
+          <span class="brand">💸 Menú</span>
+          <button id="close-sidebar" class="icon-btn" aria-label="Cerrar menú">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="progress-widget">
+          <p>Tu progreso en el manual</p>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="sidebar-progress-fill"></div>
+          </div>
+          <div class="progress-label" id="sidebar-progress-label">
+            0 de 5 capítulos completados
+          </div>
+        </div>
+
+        <ul class="nav-list">
+          <li>
+            <a href="#portada" data-nav>🏠 <span>Portada</span></a>
+          </li>
+          <li>
+            <a href="#cap1" data-nav data-chapter="cap1"
+              >1️⃣ <span>El juego del dinero</span
+              ><span class="nav-check" data-check="cap1"></span
+            ></a>
+          </li>
+          <li>
+            <a href="#cap2" data-nav data-chapter="cap2"
+              >2️⃣ <span>El mapa de tu plata</span
+              ><span class="nav-check" data-check="cap2"></span
+            ></a>
+          </li>
+          <li>
+            <a href="#cap3" data-nav data-chapter="cap3"
+              >3️⃣ <span>El sistema financiero</span
+              ><span class="nav-check" data-check="cap3"></span
+            ></a>
+          </li>
+          <li>
+            <a href="#cap4" data-nav data-chapter="cap4"
+              >4️⃣ <span>Tarjetas y alertas rojas</span
+              ><span class="nav-check" data-check="cap4"></span
+            ></a>
+          </li>
+          <li>
+            <a href="#cap5" data-nav data-chapter="cap5"
+              >5️⃣ <span>Invertir y proyectar</span
+              ><span class="nav-check" data-check="cap5"></span
+            ></a>
+          </li>
+          <li>
+            <a href="#cierre" data-nav>🎓 <span>Cierre</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <main>
+        <div class="page-inner">
+          <!-- ===================== PORTADA ===================== -->
+          <section class="cover" id="portada">
+            <div class="cover-emoji">🌱💰🚀</div>
+            <span class="kicker">Edición para jóvenes argentinos</span>
+            <h1>
+              Manual de supervivencia financiera<br />para empezar con el pie
+              derecho
+            </h1>
+            <p class="subtitle">
+              Todo lo que nadie te explicó en la secundaria sobre la plata,
+              contado en criollo, con ejemplos de la vida real y sin vueltas.
+            </p>
+
+            <div class="dedication">
+              <p>
+                Este manual es un regalo para tu yo del futuro. No hace falta
+                que seas un genio de los números ni que tengas un sueldazo para
+                empezar: alcanza con que te animes a leer estas páginas con la
+                mente abierta y te des el gusto de poner en práctica, aunque
+                sea, una sola idea.
+              </p>
+              <p>
+                La plata no compra la felicidad, pero manejarla bien te compra
+                algo clave:
+                <strong>tranquilidad y libertad para elegir</strong>. Elegir qué
+                estudiar sin la presión de llegar a fin de mes, elegir un viaje
+                sin culpa, elegir decir "no" a un mal laburo porque tenés un
+                colchón que te banca.
+              </p>
+              <p>
+                Lo que vas a aprender acá no te lo enseñaron en el colegio, pero
+                te va a servir más que muchas materias. Arrancá hoy, con lo que
+                tengas. Dentro de diez años, vas a agradecerte a vos mismo/a por
+                haber empezado ahora.
+              </p>
+              <p class="signature">
+                — Con cariño, para que arranques con el pie derecho.
+              </p>
+            </div>
+
+            <a href="#cap1" class="cta-start">Empezar a leer 📖</a>
+
+            <div class="toc-grid">
+              <a class="toc-card" href="#cap1">
+                <span class="num">01</span>
+                <div>
+                  <h3>El juego del dinero</h3>
+                  <p>Mentalidad, hábitos y el superpoder del tiempo.</p>
+                </div>
+              </a>
+              <a class="toc-card" href="#cap2">
+                <span class="num">02</span>
+                <div>
+                  <h3>El mapa de tu plata</h3>
+                  <p>Controlar tus gastos sin volverte loco/a.</p>
+                </div>
+              </a>
+              <a class="toc-card" href="#cap3">
+                <span class="num">03</span>
+                <div>
+                  <h3>El sistema financiero</h3>
+                  <p>Bancos, billeteras virtuales e inflación sin vueltas.</p>
+                </div>
+              </a>
+              <a class="toc-card" href="#cap4">
+                <span class="num">04</span>
+                <div>
+                  <h3>Tarjetas y alertas rojas</h3>
+                  <p>Cuotas, pago mínimo y cómo esquivar estafas.</p>
+                </div>
+              </a>
+              <a class="toc-card" href="#cap5">
+                <span class="num">05</span>
+                <div>
+                  <h3>Invertir y proyectar</h3>
+                  <p>Fondo de emergencia, dólar MEP, CEDEARs y vos.</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- ===================== CAPÍTULO 1 ===================== -->
+          <section class="chapter" id="cap1">
+            <span class="chapter-badge">Capítulo 1</span>
+            <h2>El juego del dinero: mentalidad y hábitos</h2>
+            <p class="chapter-intro">
+              Antes de hablar de bancos, tarjetas o inversiones, necesitamos
+              hablar de algo más importante: cómo pensás la plata. Porque podés
+              saber todas las fórmulas del mundo, pero si tu cabeza no está
+              alineada con buenos hábitos, esas fórmulas no te van a servir de
+              nada.
+            </p>
+
+            <h3>🕰️ El superpoder del tiempo y el interés compuesto</h3>
+            <p>
+              Si tuvieras que elegir un solo superpoder financiero, elegí el
+              <strong>tiempo</strong>. No es magia, es matemática pura: el
+              interés compuesto es "el interés que generan tus intereses".
+              Cuando invertís o ahorrás plata que genera una renta, esa renta se
+              suma a tu capital, y al período siguiente ganás plata sobre un
+              capital más grande. Es una bola de nieve que, cuanto más tiempo
+              rueda, más grande se hace.
+            </p>
+            <p>
+              El propio Albert Einstein (dicen, aunque la frase se le atribuye
+              sin certeza histórica) lo habría llamado "la octava maravilla del
+              mundo". Lo cierto es que entender esto a los 16 años te pone años
+              luz adelante de la mayoría de los adultos.
+            </p>
+
+            <div class="callout example">
+              <h4>Ejemplo real: Lucía (16 años) vs. Martín (30 años)</h4>
+              <p>
+                Supongamos que Lucía, a sus 16 años, recibe
+                <strong>$50.000</strong> de regalo (cumpleaños, laburo de
+                verano, lo que sea) y decide invertirlos en un instrumento
+                diversificado de largo plazo que, en promedio y en dólares,
+                rinde un <strong>10% anual</strong> (es el promedio histórico
+                aproximado de los mercados accionarios globales en períodos
+                largos, con subas y bajas en el medio). No toca esa plata nunca
+                más y la deja crecer hasta los 60 años (44 años de crecimiento).
+              </p>
+              <p>
+                Martín hace exactamente lo mismo, pero recién arranca a los 30
+                años con los mismos $50.000, y también los deja crecer hasta los
+                60 (30 años de crecimiento).
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Quién</th>
+                      <th>Edad de inicio</th>
+                      <th>Años invertido</th>
+                      <th>Capital final aproximado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Lucía</td>
+                      <td>16 años</td>
+                      <td>44 años</td>
+                      <td><strong>≈ $3.300.000</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Martín</td>
+                      <td>30 años</td>
+                      <td>30 años</td>
+                      <td><strong>≈ $870.000</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Las dos personas invirtieron exactamente la misma plata, una
+                sola vez. La única diferencia fue
+                <strong>14 años de anticipación</strong>. Resultado: Lucía
+                terminó con casi <strong>4 veces más</strong> capital que
+                Martín. Ese es el poder silencioso del tiempo: no se nota día a
+                día, pero después de varias décadas es brutal. (Números
+                simplificados para que se entienda la idea; no consideran
+                inflación, impuestos ni comisiones, y ninguna inversión real
+                garantiza un rendimiento fijo).
+              </p>
+            </div>
+
+            <p>
+              ¿Por qué pasa esto? Porque cada peso que invertís hoy tiene más
+              tiempo para "multiplicarse varias veces" antes de que lo
+              necesites. Empezar tarde no te condena, pero empezar temprano
+              —aunque sea con poquito— es la ventaja más grande que podés tener
+              a tu edad. Si querés jugar con estos números vos mismo/a, podés
+              usar la calculadora de interés compuesto oficial de la SEC de
+              Estados Unidos (el organismo que regula los mercados allá),
+              disponible gratis y en español.
+            </p>
+
+            <ul class="resource-list">
+              <li>
+                <a
+                  href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="ext-icon">🔗</span>
+                  <span
+                    >Calculadora de interés compuesto — Investor.gov (SEC)
+                    <small
+                      >Herramienta gratuita y oficial para simular tus propios
+                      números</small
+                    >
+                  </span>
+                </a>
+              </li>
+            </ul>
+
+            <h3>🏠 Activos vs. Pasivos: la diferencia que cambia todo</h3>
+            <p>En criollo, así de simple:</p>
+            <ul>
+              <li>
+                <strong>Un activo</strong> es algo que mete plata en tu
+                bolsillo. Por ejemplo: un plazo fijo, un fondo de inversión, una
+                bicicleta que usás para hacer envíos y generar ingresos, o un
+                curso que te permite cobrar más por tu laburo.
+              </li>
+              <li>
+                <strong>Un pasivo</strong> es algo que saca plata de tu bolsillo
+                todos los meses. Por ejemplo: una zapatilla carísima comprada en
+                12 cuotas, una suscripción que pagás y no usás, o una moto
+                comprada a crédito que encima tenés que patentar y mantener.
+              </li>
+            </ul>
+            <p>
+              Ojo: esto no significa "nunca te compres nada que te guste".
+              Significa que tenés que ser consciente de qué columna estás
+              llenando. Si el 100% de tu plata se va en pasivos, nunca vas a
+              construir nada que trabaje para vos. La meta es ir, de a poco,
+              comprando más activos que pasivos.
+            </p>
+
+            <div class="callout tip">
+              <h4>Regla de oro</h4>
+              <p>
+                No se trata de privarte de todo. Se trata de que, antes de
+                gastar, te preguntes: "¿esto que estoy por comprar me va a
+                generar algo a futuro, o solo me va a sacar plata del bolsillo
+                todos los meses?". Ninguna de las dos respuestas está "mal",
+                pero tenés que elegir a conciencia, no en piloto automático.
+              </p>
+            </div>
+
+            <h3>🐷 Por qué ahorrar se construye ahora, no "cuando sobre"</h3>
+            <p>
+              Una de las trampas mentales más comunes es pensar: "voy a empezar
+              a ahorrar cuando gane más plata" o "cuando termine de pagar esto".
+              La mala noticia es que ese momento casi nunca llega solo. Si no
+              tenés el hábito armado con $5.000, tampoco lo vas a tener armado
+              con $500.000, porque simplemente vas a gastar en proporción a lo
+              que ganes.
+            </p>
+            <p>
+              El hábito de ahorrar es como un músculo: se entrena con poca carga
+              al principio. Separar $2.000 de tu primera changa es un
+              entrenamiento tan valioso como separar $200.000 de tu primer
+              sueldo en blanco. Lo importante no es el monto, es la
+              <strong>repetición</strong> de la conducta hasta que se vuelve
+              automática.
+            </p>
+
+            <div class="callout gold">
+              <h4>Regla de oro</h4>
+              <p>
+                No ahorres lo que te queda después de gastar. Separá primero lo
+                que vas a ahorrar, y gastá después con lo que queda. Es un
+                cambio de orden simple, pero es la diferencia entre construir un
+                hábito o depender de la fuerza de voluntad (que, seamos
+                sinceros, falla bastante seguido).
+              </p>
+            </div>
+
+            <div class="challenge">
+              <h4>⏱️ Reto práctico de 5 minutos</h4>
+              <ol>
+                <li>
+                  Agarrá el celular y anotá en una nota (o en una app de notas)
+                  cuánta plata entró a tu bolsillo en el último mes: changas,
+                  mesada, sueldo, regalos.
+                </li>
+                <li>
+                  Al lado, escribí qué porcentaje de esa plata terminó en
+                  "pasivos" (cosas que no te generan nada) y qué porcentaje en
+                  "activos" o ahorro.
+                </li>
+                <li>
+                  Elegí un solo número para hoy: ¿cuánto podrías separar esta
+                  semana, aunque sea $1.000 o $2.000, antes de gastar en
+                  cualquier otra cosa? Separalo ahora mismo, aunque sea en un
+                  sobre, una alcancía o moviéndolo a otra cuenta.
+                </li>
+              </ol>
+            </div>
+
+            <div class="mark-read">
+              <input
+                type="checkbox"
+                id="chk-cap1"
+                data-chapter-checkbox="cap1"
+              />
+              <label for="chk-cap1"
+                >Marcar Capítulo 1 como leído / reto completado</label
+              >
+              <span class="celebrate">🎉</span>
+            </div>
+          </section>
+
+          <!-- ===================== CAPÍTULO 2 ===================== -->
+          <section class="chapter" id="cap2">
+            <span class="chapter-badge">Capítulo 2</span>
+            <h2>El mapa de tu plata: control sin volverte loco/a</h2>
+            <p class="chapter-intro">
+              No hace falta ser contador para controlar tu plata. Con un par de
+              hábitos simples y 10 minutos por semana, vas a tener más claridad
+              que la mayoría de los adultos que conocés.
+            </p>
+
+            <h3>💪 Pagate a vos mismo/a primero</h3>
+            <p>
+              Esta es una de las reglas más repetidas en educación financiera
+              por un buen motivo: funciona. La idea es simple: apenas te entra
+              plata (changa, sueldo, mesada, regalo), lo primero que hacés es
+              separar una parte para tu ahorro o tus metas,
+              <strong>antes</strong> de pagar salidas, delivery o caprichos.
+              Recién después gastás con lo que sobra.
+            </p>
+            <p>
+              La mayoría de la gente hace lo contrario: gasta todo el mes y, si
+              sobra algo (casi nunca sobra), lo ahorra. Invertir el orden es lo
+              que marca la diferencia entre juntar plata de verdad o vivir
+              siempre "ajustado".
+            </p>
+
+            <h3>🐜 Gastos hormiga y suscripciones fantasma</h3>
+            <p>
+              Los "gastos hormiga" son esos gastitos chiquitos, casi invisibles,
+              que por separado parecen inofensivos pero que suman una fortuna en
+              el año. Un cafecito acá, una gaseosa allá, un delivery porque
+              "tengo fiaca de cocinar". Ninguno te rompe el bolsillo solo, pero
+              juntos sí.
+            </p>
+
+            <div class="callout example">
+              <h4>Ejemplo real: el café de todos los días</h4>
+              <p>
+                Imaginemos que todos los días de la semana te comprás un café o
+                una gaseosa en el kiosco de camino al colegio o al laburo, a
+                $1.500 cada uno.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Frecuencia</th>
+                      <th>Gasto</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Por día</td>
+                      <td>$1.500</td>
+                    </tr>
+                    <tr>
+                      <td>Por semana (5 días)</td>
+                      <td>$7.500</td>
+                    </tr>
+                    <tr>
+                      <td>Por mes</td>
+                      <td>≈ $30.000</td>
+                    </tr>
+                    <tr>
+                      <td>Por año</td>
+                      <td><strong>≈ $360.000</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                $360.000 al año solo en cafecitos. No decimos que no te lo
+                merezcas, pero es importante que sea una
+                <strong>decisión consciente</strong> y no un gasto en piloto
+                automático que ni siquiera disfrutás.
+              </p>
+            </div>
+
+            <p>
+              Las "suscripciones fantasma" son primas hermanas de los gastos
+              hormiga: son esos servicios digitales que pagás todos los meses
+              (streaming, música, almacenamiento en la nube, apps de edición) y
+              que, si sos sincero/a, hace tiempo que no usás o ni te acordabas
+              que seguían activos.
+            </p>
+
+            <div class="callout example">
+              <h4>Ejemplo real: suscripciones que nadie mira</h4>
+              <p>
+                Supongamos que tenés 3 suscripciones de streaming/música a
+                $2.500 cada una, y usás activamente solo una. Las otras dos,
+                $5.000 por mes, se te van "sin querer".
+              </p>
+              <p>
+                $5.000 x 12 meses =
+                <strong>$60.000 al año tirados a la basura</strong> por simple
+                olvido. Con esa plata podrías armar un pequeño fondo de
+                emergencia inicial o invertir en algo que sí te sirva.
+              </p>
+            </div>
+
+            <div class="callout tip">
+              <h4>Regla de oro</h4>
+              <p>
+                Una vez cada 2 o 3 meses, agarrá el resumen de tu tarjeta o de
+                tu billetera virtual y repasá línea por línea: "¿esto lo sigo
+                usando? ¿lo disfruto de verdad?". Cancelar lo que no usás es la
+                forma más fácil e indolora de "ganar" plata extra sin trabajar
+                una hora más.
+              </p>
+            </div>
+
+            <h3>📊 Presupuesto simple: la regla 50/30/20 flexible</h3>
+            <p>
+              Un presupuesto no tiene por qué ser una planilla gigante y
+              aburrida. La regla 50/30/20 es una forma fácil de ordenar
+              cualquier ingreso, y la podés adaptar a tu realidad de joven:
+            </p>
+            <ul>
+              <li>
+                <strong>50% Necesidades:</strong> lo que no podés dejar de pagar
+                (transporte para ir a estudiar o trabajar, celular, algún gasto
+                fijo que te toque).
+              </li>
+              <li>
+                <strong>30% Gustos:</strong> salidas, delivery, ropa, juegos, lo
+                que te hace disfrutar el presente (¡esto también es importante,
+                no hay que vivir privándose de todo!).
+              </li>
+              <li>
+                <strong>20% Ahorro y metas:</strong> lo que separás para tus
+                objetivos (un viaje, una compu, tu fondo de emergencia, o para
+                invertir).
+              </li>
+            </ul>
+            <p>
+              ¿Por qué decimos que es "flexible"? Porque si todavía vivís con
+              tus papás y no tenés gastos fijos grandes, podés invertir esos
+              porcentajes: por ejemplo, 20% gustos y 30% o más directo a ahorro.
+              La regla es solo un punto de partida, no una ley física. Lo
+              importante es que
+              <strong>todo ingreso tenga un destino decidido por vos</strong>, y
+              no que se diluya sin que sepas en qué se fue.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>% sugerido</th>
+                    <th>Ejemplo con $100.000 de ingresos del mes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Necesidades</td>
+                    <td>50%</td>
+                    <td>$50.000</td>
+                  </tr>
+                  <tr>
+                    <td>Gustos</td>
+                    <td>30%</td>
+                    <td>$30.000</td>
+                  </tr>
+                  <tr>
+                    <td>Ahorro / metas</td>
+                    <td>20%</td>
+                    <td>$20.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="challenge">
+              <h4>⏱️ Reto práctico de 5 minutos</h4>
+              <ol>
+                <li>
+                  Abrí tu billetera virtual o app del banco y revisá los
+                  movimientos de las últimas 2 semanas.
+                </li>
+                <li>
+                  Identificá al menos un "gasto hormiga" (algo chiquito y
+                  repetido) y una "suscripción fantasma" (algo que pagás y no
+                  usás).
+                </li>
+                <li>
+                  Calculá cuánto representa eso en un año (multiplicá por 12 si
+                  es mensual, o por 52 si es semanal) y decidí: ¿lo mantenés a
+                  conciencia o lo cortás hoy mismo?
+                </li>
+              </ol>
+            </div>
+
+            <div class="mark-read">
+              <input
+                type="checkbox"
+                id="chk-cap2"
+                data-chapter-checkbox="cap2"
+              />
+              <label for="chk-cap2"
+                >Marcar Capítulo 2 como leído / reto completado</label
+              >
+              <span class="celebrate">🎉</span>
+            </div>
+          </section>
+
+          <!-- ===================== CAPÍTULO 3 ===================== -->
+          <section class="chapter" id="cap3">
+            <span class="chapter-badge">Capítulo 3</span>
+            <h2>El sistema financiero argentino, sin vueltas</h2>
+            <p class="chapter-intro">
+              Bancos, billeteras virtuales, inflación y fondos de inversión
+              explicados como se lo contarías a un amigo, sin la jerga que
+              asusta.
+            </p>
+
+            <h3>
+              🧰 Tu kit básico: caja de ahorro, débito y billeteras virtuales
+            </h3>
+            <p>
+              Para empezar a manejar tu propia plata en Argentina, necesitás
+              algunas herramientas básicas:
+            </p>
+            <ul>
+              <li>
+                <strong>Caja de ahorro:</strong> es una cuenta bancaria simple
+                donde "guardás" tu plata y podés hacer transferencias, pagar
+                servicios y recibir depósitos. No suele cobrar mantenimiento si
+                es la básica (como las "Cuenta DNI" de muchos bancos públicos) o
+                las cuentas gratuitas de bancos digitales.
+              </li>
+              <li>
+                <strong>Tarjeta de débito:</strong> está vinculada a tu caja de
+                ahorro. Cuando pagás con ella, la plata sale directo de tu
+                cuenta, en el momento. No es lo mismo que una tarjeta de crédito
+                (eso lo vemos en el Capítulo 4).
+              </li>
+              <li>
+                <strong>Billeteras virtuales:</strong> apps como Mercado Pago,
+                Ualá, Cuenta DNI, Personal Pay o Naranja X te permiten tener una
+                cuenta digital, transferir con alias o CVU/CBU, pagar con QR y,
+                en varias de ellas, tu plata genera un
+                <strong>rendimiento diario</strong> simplemente por estar
+                depositada (esto lo explicamos abajo con los FCI).
+              </li>
+            </ul>
+
+            <div class="callout tip">
+              <h4>¿Desde qué edad podés tener esto?</h4>
+              <p>
+                Desde los <strong>16 años</strong>, muchas billeteras virtuales
+                y algunos bancos te permiten abrir una cuenta propia con la
+                autorización de tus padres o tutores (cuenta de "menor" o con un
+                adulto como responsable). A partir de los
+                <strong>18 años</strong>, al ser mayor de edad, podés abrir
+                cuentas bancarias y billeteras virtuales a tu nombre de forma
+                totalmente autónoma, sin necesitar autorización de nadie. Antes
+                de elegir una app, fijate que sea una entidad reconocida y
+                regulada (los bancos están regulados por el BCRA, y muchas
+                billeteras operan a través de bancos o entidades reguladas).
+              </p>
+            </div>
+
+            <h3>👻 El enemigo silencioso: la inflación</h3>
+            <p>
+              La inflación es el aumento generalizado y sostenido de los
+              precios. En criollo: con la misma cantidad de billetes, con el
+              paso del tiempo, podés comprar <strong>menos cosas</strong> que
+              antes. Es como si tu plata se "desinflara" poco a poco, aunque el
+              número que ves en el billete sea el mismo.
+            </p>
+
+            <div class="callout example">
+              <h4>Ejemplo real: la plata debajo del colchón</h4>
+              <p>
+                Imaginá que guardás $100.000 en efectivo "debajo del colchón"
+                durante un año, sin moverlos ni invertirlos, y que en ese año la
+                inflación acumulada fue, por ejemplo, del 100% (un escenario que
+                la Argentina lamentablemente vivió en los últimos años).
+              </p>
+              <p>
+                Al cabo del año, vos seguís teniendo los mismos $100.000 en el
+                bolsillo (el número no cambió), pero con esa plata ahora podés
+                comprar <strong>la mitad</strong> de las cosas que podías
+                comprar un año antes. Tu plata "quieta" perdió el 50% de su
+                poder de compra real, aunque nadie te robó ni un peso
+                físicamente.
+              </p>
+            </div>
+
+            <p>
+              Por eso en Argentina es tan importante no dejar la plata "parada"
+              sin hacer nada, sobre todo si es un monto que no vas a necesitar
+              en lo inmediato. La buena noticia es que hoy existen herramientas
+              simples, de bajo riesgo y de fácil acceso para que tu plata al
+              menos le pelee a la inflación.
+            </p>
+
+            <h3>📈 Fondos Comunes de Inversión (FCI) de liquidez diaria</h3>
+            <p>
+              Un Fondo Común de Inversión (FCI) es, en criollo, una "bolsa
+              común" donde muchísimas personas ponen su plata, y un equipo
+              profesional la invierte en instrumentos de bajo riesgo (como
+              plazos fijos, bonos cortos o letras del Tesoro). Vos no tenés que
+              saber elegir esos instrumentos: el fondo lo hace por vos, y a
+              cambio cobra una pequeña comisión.
+            </p>
+            <p>
+              Los
+              <strong>FCI de liquidez inmediata o "money market"</strong> son
+              los que usan por default la mayoría de las billeteras virtuales
+              (Mercado Pago, Ualá, Naranja X, etc.) cuando activás la opción de
+              "invertir" o "rendimiento" sobre la plata que tenés en la app. Las
+              características principales son:
+            </p>
+            <ul>
+              <li>
+                Rinden un interés <strong>todos los días</strong> (se acredita
+                diariamente), aunque la tasa puede variar según el contexto
+                económico.
+              </li>
+              <li>
+                Podés retirar tu plata <strong>cuando quieras</strong>, sin
+                esperar un plazo fijo de 30 días ni perder lo ganado.
+              </li>
+              <li>
+                El riesgo es bajo comparado con otras inversiones, pero
+                <strong>no es cero</strong>: igual que cualquier inversión, no
+                tiene garantía estatal como sí la tienen los depósitos bancarios
+                hasta cierto monto.
+              </li>
+            </ul>
+
+            <div class="callout tip">
+              <h4>Regla de oro</h4>
+              <p>
+                Si tenés plata en tu billetera virtual que no vas a usar en los
+                próximos días, activá la opción de "FCI" o "invertir" (suele ser
+                gratis activarla). Es la diferencia entre dejar la plata
+                "dormida" perdiendo valor por la inflación, o hacerla "trabajar"
+                mientras decidís en qué gastarla. Siempre leé las condiciones:
+                comisiones, si hay un monto mínimo, y que la billetera sea una
+                app reconocida y regulada.
+              </p>
+            </div>
+
+            <div class="challenge">
+              <h4>⏱️ Reto práctico de 5 minutos</h4>
+              <ol>
+                <li>
+                  Abrí tu billetera virtual (o la de tus papás, si todavía no
+                  tenés una propia) y buscá la sección "Invertir" o
+                  "Rendimientos".
+                </li>
+                <li>
+                  Fijate si la opción de FCI de liquidez diaria está activada.
+                  Si no lo está, mirá qué pasos pide para activarla (puede
+                  requerir ser mayor de edad en algunos casos, así que si tenés
+                  menos de 18 consultalo con un adulto).
+                </li>
+                <li>
+                  Calculá cuánta plata tenés "parada" ahí mismo, sin generar
+                  nada, y anotá qué harías si esa plata estuviera generando un
+                  rendimiento diario.
+                </li>
+              </ol>
+            </div>
+
+            <div class="mark-read">
+              <input
+                type="checkbox"
+                id="chk-cap3"
+                data-chapter-checkbox="cap3"
+              />
+              <label for="chk-cap3"
+                >Marcar Capítulo 3 como leído / reto completado</label
+              >
+              <span class="celebrate">🎉</span>
+            </div>
+          </section>
+
+          <!-- ===================== CAPÍTULO 4 ===================== -->
+          <section class="chapter" id="cap4">
+            <span class="chapter-badge">Capítulo 4</span>
+            <h2>Tarjetas, cuotas y alertas rojas</h2>
+            <p class="chapter-intro">
+              La tarjeta de crédito es una herramienta poderosa cuando se usa
+              bien, y una trampa carísima cuando no. Acá te mostramos cómo
+              funciona de verdad.
+            </p>
+
+            <h3>💳 La tarjeta de crédito no es plata extra</h3>
+            <p>
+              Esta es la confusión número uno de cualquier persona que recién
+              empieza: la tarjeta de crédito <strong>no es tu plata</strong>. Es
+              plata que te presta el banco o la financiera, y que vos te
+              comprometés a devolver. Cada tarjeta tiene dos fechas clave que
+              tenés que aprender a memorizar:
+            </p>
+            <ul>
+              <li>
+                <strong>Fecha de cierre:</strong> es el día en que se "corta" el
+                resumen. Todo lo que compraste antes de esa fecha entra en ese
+                resumen; lo que compres después, pasa al resumen siguiente.
+              </li>
+              <li>
+                <strong>Fecha de vencimiento:</strong> es el día límite para
+                pagar ese resumen. Si pagás el total antes de esa fecha, en
+                general <strong>no pagás ningún interés extra</strong> por las
+                compras en un solo pago.
+              </li>
+            </ul>
+            <p>
+              ¿Cuándo conviene usar cuotas? Básicamente en dos escenarios:
+              cuando es "cuota simple sin interés" (muy común en
+              electrodomésticos o tecnología en promociones) y el monto de cada
+              cuota entra cómodo en tu presupuesto mensual sin ahogarte, o
+              cuando necesitás financiar algo puntual y ya tenés planificado de
+              dónde vas a sacar la plata cada mes para pagarlo. Si tenés dudas
+              de si vas a poder pagar la cuota del mes que viene, mejor no sumar
+              ese compromiso.
+            </p>
+
+            <h3>☠️ La trampa mortal del "pago mínimo"</h3>
+            <p>
+              Cuando no podés pagar el total del resumen, la tarjeta te ofrece
+              pagar un "pago mínimo" (generalmente un porcentaje chico de la
+              deuda total). Suena a alivio, pero es una de las trampas
+              financieras más peligrosas que existen, porque sobre el saldo que
+              queda sin pagar, el banco te cobra un interés altísimo (la tasa de
+              financiación de tarjetas de crédito en Argentina suele estar entre
+              las más altas del mercado).
+            </p>
+
+            <div class="callout danger">
+              <h4>Ejemplo real: cómo crece una deuda de $100.000</h4>
+              <p>
+                Supongamos que tenés una deuda de $100.000 en tu tarjeta y
+                decidís pagar solo el pago mínimo (por ejemplo, un 20% del
+                saldo) mes a mes, sin volver a usar la tarjeta, con una tasa de
+                interés por financiación de, digamos, un 150% anual (una tasa de
+                ese orden es realista para tarjetas de crédito en contextos de
+                alta inflación como el argentino).
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mes</th>
+                      <th>Deuda antes del pago</th>
+                      <th>Interés aplicado (aprox.)</th>
+                      <th>Deuda restante después del pago mínimo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>$100.000</td>
+                      <td>+$12.500</td>
+                      <td>≈ $90.000</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>$90.000</td>
+                      <td>+$11.250</td>
+                      <td>≈ $81.000</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>$81.000</td>
+                      <td>+$10.125</td>
+                      <td>≈ $73.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                ¿Ves el problema? Aunque estás pagando religiosamente todos los
+                meses, la deuda baja muchísimo más lento de lo que pensás,
+                porque gran parte de la cuota se va en pagar intereses, no en
+                reducir el capital real. Si en el medio volvés a usar la tarjeta
+                (algo muy común), la deuda puede directamente
+                <strong>no bajar nunca</strong> y crecer sin parar. Así es como
+                mucha gente queda "atrapada" pagando tarjeta de por vida.
+              </p>
+            </div>
+
+            <div class="callout gold">
+              <h4>Regla de oro</h4>
+              <p>
+                Si vas a usar tarjeta de crédito, poné como meta pagar siempre
+                el <strong>total del resumen</strong>, nunca el pago mínimo. Si
+                alguna vez no llegás a pagar el total, tratá de pagar lo máximo
+                posible por encima del mínimo, y evitá a toda costa seguir
+                generando nuevos consumos hasta saldar esa deuda.
+              </p>
+            </div>
+
+            <h3>🛡️ Escudo anti-estafas</h3>
+            <p>
+              A tu edad sos un blanco frecuente de estafas financieras, porque
+              muchas veces se promocionan en redes sociales con promesas
+              tentadoras. Conocé estas alertas rojas para no caer:
+            </p>
+
+            <div class="callout danger">
+              <h4>🎰 Apuestas y casas de apuestas online</h4>
+              <p>
+                Las apps de apuestas deportivas y casinos online están
+                diseñadas, con estudios de psicología de por medio, para que
+                sigas apostando incluso cuando perdés. La "matemática de la
+                casa" siempre favorece a la casa a largo plazo: no es una
+                estrategia de inversión, es puro entretenimiento con alto riesgo
+                de pérdida, y puede generar adicción. Si te genera ansiedad,
+                ganas de "recuperar lo perdido" apostando más, o lo escondés de
+                tu familia, son señales de alarma serias.
+              </p>
+            </div>
+
+            <div class="callout danger">
+              <h4>🔺 Esquemas piramidales (estafas Ponzi)</h4>
+              <p>
+                Son esquemas donde te prometen ganancias altísimas y
+                "garantizadas" (por ejemplo, "duplicá tu dinero en 30 días") y
+                te piden que inviertas y que sumes a otras personas. En
+                realidad, el dinero de los primeros "inversores" se paga con el
+                dinero que ponen los nuevos, no con ganancias reales de ningún
+                negocio. Cuando no entra suficiente gente nueva, el esquema
+                colapsa y la mayoría pierde todo. Si te prometen rendimientos
+                "sin riesgo" muy por encima de lo normal del mercado, desconfiá
+                siempre.
+              </p>
+            </div>
+
+            <div class="callout danger">
+              <h4>✨ Promesas de "plata fácil"</h4>
+              <p>
+                "Invertí con nosotros y en una semana triplicás tu capital", "Te
+                enseño a hacerte rico operando criptomonedas sin arriesgar
+                nada": si suena demasiado bueno para ser verdad, es porque no es
+                verdad. Ninguna inversión legítima garantiza ganancias altas sin
+                riesgo. A mayor promesa de rentabilidad, mayor es el riesgo real
+                (y muchas veces, directamente es un fraude).
+              </p>
+            </div>
+
+            <div class="callout danger">
+              <h4>🎣 Phishing (suplantación de identidad)</h4>
+              <p>
+                Son mensajes, mails o llamadas que se hacen pasar por tu banco,
+                billetera virtual o una empresa conocida para pedirte datos como
+                tu clave, el código que te llega por SMS, o el número de tu
+                tarjeta. Ningún banco o billetera seria te va a pedir tu clave o
+                el código de verificación por teléfono, WhatsApp o mail. Si
+                recibís un link sospechoso pidiéndote "verificar tu cuenta
+                urgente", no hagas clic: entrá directo desde la app oficial.
+              </p>
+            </div>
+
+            <div class="callout tip">
+              <h4>Regla de oro</h4>
+              <p>
+                Nunca compartas tus claves, códigos de verificación (OTP) ni el
+                CVV de tu tarjeta con nadie, ni siquiera si dicen ser "del
+                banco". Ante la duda, cortá la comunicación y llamá vos mismo/a
+                a los canales oficiales de tu entidad.
+              </p>
+            </div>
+
+            <div class="challenge">
+              <h4>⏱️ Reto práctico de 5 minutos</h4>
+              <ol>
+                <li>
+                  Si tenés tarjeta de crédito (propia o adicional), buscá en la
+                  app o resumen cuál es tu fecha de cierre y tu fecha de
+                  vencimiento este mes. Anotalas en el calendario del celular
+                  con una alarma 2 días antes.
+                </li>
+                <li>
+                  Pensá: en el último tiempo, ¿viste en redes alguna promesa de
+                  "plata fácil" o invitación a una app de apuestas? Identificá
+                  al menos una señal de alarma que ahora podés reconocer.
+                </li>
+                <li>
+                  Contale a alguien de tu familia o a un amigo/a una de las
+                  alertas rojas de este capítulo. Explicarlo en voz alta ayuda a
+                  que no se te olvide.
+                </li>
+              </ol>
+            </div>
+
+            <div class="mark-read">
+              <input
+                type="checkbox"
+                id="chk-cap4"
+                data-chapter-checkbox="cap4"
+              />
+              <label for="chk-cap4"
+                >Marcar Capítulo 4 como leído / reto completado</label
+              >
+              <span class="celebrate">🎉</span>
+            </div>
+          </section>
+
+          <!-- ===================== CAPÍTULO 5 ===================== -->
+          <section class="chapter" id="cap5">
+            <span class="chapter-badge">Capítulo 5</span>
+            <h2>Primeros pasos para invertir y proyectar</h2>
+            <p class="chapter-intro">
+              Llegaste al último capítulo. Acá vemos cómo dar tus primeros pasos
+              como inversor/a y, sobre todo, cómo pensar en tu futuro con cabeza
+              fría.
+            </p>
+
+            <h3>🛟 El colchón de tranquilidad: fondo de emergencia</h3>
+            <p>
+              Antes de pensar en invertir en nada "más arriesgado", necesitás un
+              colchón de seguridad: el <strong>fondo de emergencia</strong>. Es
+              una suma de plata guardada, líquida (de fácil acceso) y separada
+              de tu plata del día a día, que solo usás ante un imprevisto real:
+              se rompió el celular que necesitás para laburar, una urgencia de
+              salud, te quedaste sin changa de un mes a otro.
+            </p>
+            <p>
+              La recomendación clásica para un adulto con gastos fijos es juntar
+              entre <strong>3 y 6 meses</strong> de gastos esenciales. Si sos
+              joven y todavía vivís con tu familia, podés empezar con una meta
+              más chica y realista, como juntar el equivalente a 1 o 2 meses de
+              tus gastos variables, y una vez que tengas ingresos más estables,
+              ir ampliándolo. Lo ideal es tenerlo en algo de bajísimo riesgo y
+              fácil de rescatar, como un FCI de liquidez diaria (los que vimos
+              en el Capítulo 3), nunca en algo riesgoso ni atado a un plazo
+              largo.
+            </p>
+
+            <div class="callout tip">
+              <h4>Regla de oro</h4>
+              <p>
+                El fondo de emergencia no es para las vacaciones, ni para una
+                oferta que "no podés dejar pasar", ni para una salida especial.
+                Es, literalmente, solo para emergencias. Si lo usás para otra
+                cosa, dejó de cumplir su función de red de seguridad.
+              </p>
+            </div>
+
+            <h3>💵 Ahorrar en moneda dura: ¿qué es el Dólar MEP?</h3>
+            <p>
+              En un país con alta inflación como Argentina, mucha gente busca
+              resguardar parte de sus ahorros en una moneda más estable, como el
+              dólar. El <strong>Dólar MEP</strong> (Mercado Electrónico de
+              Pagos) es una forma <strong>100% legal</strong> de comprar y
+              vender dólares a través del mercado de capitales, sin los límites
+              mensuales que tiene el "dólar oficial/ahorro" en bancos y sin
+              operar en el mercado informal ("dólar blue", que es ilegal).
+            </p>
+            <p>
+              ¿Cómo funciona, en criollo? En vez de comprar dólares billete,
+              comprás un bono (por ejemplo, el AL30 o GD30) en pesos a través de
+              un broker o "Agente de Liquidación y Compensación" (ALyC) regulado
+              por la Comisión Nacional de Valores (CNV), y después vendés ese
+              mismo bono pero cobrando en dólares. El resultado práctico es que
+              "convertiste" tus pesos a dólares, pero técnicamente lo que
+              hiciste fue comprar y vender un título público en dos mercados
+              distintos. Es una operación habitual y totalmente dentro de la
+              ley, aunque como cualquier operación con bonos tiene una pequeña
+              diferencia de precio (spread) y puede variar según el momento del
+              mercado.
+            </p>
+
+            <div class="callout tip">
+              <h4>Regla de oro</h4>
+              <p>
+                Para operar Dólar MEP necesitás abrir una cuenta comitente en un
+                broker o banco habilitado, lo cual generalmente requiere ser
+                mayor de edad (18 años). Si tenés menos de 18, es un tema para
+                ir entendiendo en teoría ahora, y para empezar a practicar
+                apenas cumplas la mayoría de edad.
+              </p>
+            </div>
+
+            <h3>🏢 Invertir en empresas reales: ¿qué son los CEDEARs?</h3>
+            <p>
+              Los <strong>CEDEARs</strong> (Certificados de Depósito Argentinos)
+              son instrumentos que te permiten comprar, en pesos y desde el
+              mercado argentino, una porción de acciones de empresas que cotizan
+              en el exterior (principalmente en Estados Unidos). En criollo: te
+              hacés "dueño/a" de una fracción pequeñita de empresas gigantes sin
+              necesidad de abrir una cuenta en el exterior ni mandar dólares
+              afuera.
+            </p>
+            <p>
+              Lo interesante es que seguramente ya usás productos de muchas de
+              estas empresas todos los días:
+            </p>
+
+            <div class="pill-row">
+              <span class="pill">🍎 Apple</span>
+              <span class="pill">🛍️ Mercado Libre</span>
+              <span class="pill">🥤 Coca-Cola</span>
+              <span class="pill">🍔 McDonald's</span>
+              <span class="pill">🔍 Google (Alphabet)</span>
+              <span class="pill">👟 Nike</span>
+            </div>
+
+            <p>
+              Cuando comprás un CEDEAR, pasás a ser (en una proporción muy
+              chiquita) socio/a de esa empresa: si la empresa crece y gana más
+              plata, el valor de tu CEDEAR tiende a subir; si le va mal, puede
+              bajar. Por eso, a diferencia de un plazo fijo, invertir en CEDEARs
+              implica asumir un <strong>riesgo real</strong>: el valor puede
+              subir o bajar, y no hay ninguna garantía de ganancia. Es
+              recomendable diversificar (no poner toda la plata en una sola
+              empresa) y pensarlo como una inversión de mediano o largo plazo,
+              no como un casino para hacerte rico de un día para el otro.
+            </p>
+
+            <div class="callout gold">
+              <h4>Regla de oro</h4>
+              <p>
+                Nunca inviertas en CEDEARs (ni en ningún instrumento de riesgo)
+                la plata de tu fondo de emergencia, ni plata que vas a necesitar
+                en el corto plazo. Invertí solo la plata que, si en un mal
+                momento del mercado valiera menos, no te cambiaría los planes de
+                vida.
+              </p>
+            </div>
+
+            <h3>🎓 La mejor inversión de todas: vos mismo/a</h3>
+            <p>
+              De todas las inversiones que vimos en este manual, hay una que no
+              tiene techo, no depende del humor del mercado y nadie te la puede
+              quitar:
+              <strong>invertir en tu propia educación y habilidades</strong>.
+              Aprender un idioma (el inglés en particular abre muchísimas
+              puertas laborales y de estudio), sacar un curso de programación,
+              diseño, oficios, ventas o cualquier habilidad con demanda, o
+              simplemente desarrollar la capacidad de comunicarte bien y
+              resolver problemas, son inversiones que aumentan directamente tu
+              capacidad de generar ingresos durante el resto de tu vida.
+            </p>
+            <p>
+              A diferencia de una inversión financiera, esta no se devalúa con
+              la inflación ni depende de ningún mercado: el conocimiento que te
+              metés en la cabeza es tuyo para siempre, y suele ser la inversión
+              con el mejor "retorno" a largo plazo que existe.
+            </p>
+
+            <ul class="resource-list">
+              <li>
+                <a
+                  href="https://www.bcra.gob.ar/BCRAyVos/Educacion_financiera.asp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="ext-icon">🔗</span>
+                  <span
+                    >Educación Financiera — BCRA (Banco Central de la República
+                    Argentina)
+                    <small
+                      >Contenido oficial y gratuito sobre el sistema financiero
+                      argentino</small
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.argentina.gob.ar/cnv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="ext-icon">🔗</span>
+                  <span
+                    >Comisión Nacional de Valores (CNV)
+                    <small
+                      >Organismo oficial que regula el mercado de capitales e
+                      inversiones en Argentina</small
+                    >
+                  </span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="challenge">
+              <h4>⏱️ Reto práctico de 5 minutos</h4>
+              <ol>
+                <li>
+                  Definí un número concreto para tu primer mini fondo de
+                  emergencia (por ejemplo, el equivalente a un mes de tus gastos
+                  variables actuales).
+                </li>
+                <li>
+                  Elegí una sola habilidad que te gustaría aprender en los
+                  próximos 6 meses (un idioma, una herramienta digital, un
+                  oficio) y buscá un curso gratuito u online para arrancar esta
+                  semana.
+                </li>
+                <li>
+                  Escribí en una nota del celular, con tus propias palabras, una
+                  meta financiera para dentro de 5 años. No hace falta que sea
+                  perfecta, solo que sea tuya.
+                </li>
+              </ol>
+            </div>
+
+            <div class="mark-read">
+              <input
+                type="checkbox"
+                id="chk-cap5"
+                data-chapter-checkbox="cap5"
+              />
+              <label for="chk-cap5"
+                >Marcar Capítulo 5 como leído / reto completado</label
+              >
+              <span class="celebrate">🎉</span>
+            </div>
+          </section>
+
+          <!-- ===================== CIERRE ===================== -->
+          <section class="closing" id="cierre">
+            <span class="badge-final">🏆</span>
+            <h2>Llegaste hasta acá. Eso ya te pone un paso adelante.</h2>
+            <p>
+              La mayoría de la gente adulta nunca se sienta a leer algo así. Vos
+              lo hiciste a los 16, 17, 18, 20 o 22 años, y eso cambia
+              completamente tu punto de partida. No necesitás aplicar todo de
+              golpe: elegí una sola idea de este manual, la que más te haya
+              movilizado, y ponela en práctica esta misma semana.
+            </p>
+            <p>
+              El dinero no define quién sos, pero manejarlo bien te da algo que
+              no tiene precio:
+              <strong>tiempo, opciones y tranquilidad</strong> para construir la
+              vida que quieras. Guardá este manual, volvé a leerlo cuando lo
+              necesites, y compartilo con algún amigo o amiga que también esté
+              por empezar su propio camino.
+            </p>
+            <p>Con el pie derecho. Siempre.</p>
+          </section>
+        </div>
+
+        <footer class="site-footer">
+          <p>
+            Manual de supervivencia financiera para empezar con el pie derecho ·
+            Hecho con 💚 para jóvenes argentinos.
+          </p>
+          <p>
+            Este material tiene fines educativos y no constituye asesoramiento
+            financiero personalizado. Antes de tomar decisiones de inversión,
+            informate en fuentes oficiales (BCRA, CNV) o consultá con un
+            profesional matriculado.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <button id="back-to-top" class="icon-btn" aria-label="Volver arriba">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="12" y1="19" x2="12" y2="5" />
+        <polyline points="5 12 12 5 19 12" />
+      </svg>
+    </button>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* =========================================================
+     TEMA (Modo Soleado / Modo Oscuro) con localStorage
+  ========================================================= */
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("theme-toggle");
+        var THEME_KEY = "manual-financiero-theme";
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          localStorage.setItem(THEME_KEY, theme);
+        }
+
+        var savedTheme = localStorage.getItem(THEME_KEY);
+        if (!savedTheme) {
+          savedTheme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener("click", function () {
+          var current = root.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+
+        /* =========================================================
+     MENÚ LATERAL (sidebar) - móvil
+  ========================================================= */
+        var sidebar = document.getElementById("sidebar");
+        var overlay = document.getElementById("sidebar-overlay");
+        var menuToggle = document.getElementById("menu-toggle");
+        var closeSidebar = document.getElementById("close-sidebar");
+
+        function openSidebar() {
+          sidebar.classList.add("open");
+          overlay.classList.add("active");
+          menuToggle.setAttribute("aria-expanded", "true");
+        }
+        function closeSidebarFn() {
+          sidebar.classList.remove("open");
+          overlay.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+        }
+        menuToggle.addEventListener("click", openSidebar);
+        closeSidebar.addEventListener("click", closeSidebarFn);
+        overlay.addEventListener("click", closeSidebarFn);
+
+        // Cerrar sidebar al navegar (en móvil)
+        document.querySelectorAll(".nav-list a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            if (window.innerWidth < 1024) {
+              closeSidebarFn();
+            }
+          });
+        });
+
+        /* =========================================================
+     BARRA DE PROGRESO DE LECTURA (scroll)
+  ========================================================= */
+        var progressFill = document.getElementById("reading-progress-fill");
+        var backToTop = document.getElementById("back-to-top");
+
+        function updateScrollProgress() {
+          var scrollTop = window.scrollY || document.documentElement.scrollTop;
+          var docHeight =
+            document.documentElement.scrollHeight -
+            document.documentElement.clientHeight;
+          var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressFill.style.width = pct + "%";
+
+          if (scrollTop > 400) {
+            backToTop.classList.add("show");
+          } else {
+            backToTop.classList.remove("show");
+          }
+        }
+        window.addEventListener("scroll", updateScrollProgress, {
+          passive: true,
+        });
+        updateScrollProgress();
+
+        backToTop.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        /* =========================================================
+     RESALTAR SECCIÓN ACTIVA EN EL MENÚ (IntersectionObserver)
+  ========================================================= */
+        var sections = document.querySelectorAll("main section[id]");
+        var navLinks = document.querySelectorAll(".nav-list a[data-nav]");
+
+        function setActiveLink(id) {
+          navLinks.forEach(function (link) {
+            var href = link.getAttribute("href").replace("#", "");
+            link.classList.toggle("active", href === id);
+          });
+        }
+
+        if ("IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  setActiveLink(entry.target.id);
+                }
+              });
+            },
+            { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
+          );
+
+          sections.forEach(function (sec) {
+            observer.observe(sec);
+          });
+        }
+
+        /* =========================================================
+     PROGRESO POR CAPÍTULO (checkboxes + localStorage)
+  ========================================================= */
+        var PROGRESS_KEY = "manual-financiero-progreso";
+        var CHAPTERS = ["cap1", "cap2", "cap3", "cap4", "cap5"];
+
+        function loadProgress() {
+          try {
+            var raw = localStorage.getItem(PROGRESS_KEY);
+            return raw ? JSON.parse(raw) : {};
+          } catch (e) {
+            return {};
+          }
+        }
+        function saveProgress(progress) {
+          localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+        }
+
+        function renderProgress() {
+          var progress = loadProgress();
+          var doneCount = 0;
+
+          CHAPTERS.forEach(function (chapId) {
+            var isDone = !!progress[chapId];
+            if (isDone) {
+              doneCount++;
+            }
+
+            // Checkbox dentro del capítulo
+            var checkbox = document.querySelector(
+              '[data-chapter-checkbox="' + chapId + '"]',
+            );
+            if (checkbox) {
+              checkbox.checked = isDone;
+              var wrap = checkbox.closest(".mark-read");
+              if (wrap) {
+                wrap.classList.toggle("done", isDone);
+              }
+            }
+
+            // Indicador en el menú lateral
+            var navCheck = document.querySelector(
+              '.nav-check[data-check="' + chapId + '"]',
+            );
+            if (navCheck) {
+              navCheck.classList.toggle("done", isDone);
+              navCheck.textContent = isDone ? "✓" : "";
+            }
+          });
+
+          var pct = Math.round((doneCount / CHAPTERS.length) * 100);
+          var fill = document.getElementById("sidebar-progress-fill");
+          var label = document.getElementById("sidebar-progress-label");
+          if (fill) {
+            fill.style.width = pct + "%";
+          }
+          if (label) {
+            label.textContent =
+              doneCount + " de " + CHAPTERS.length + " capítulos completados";
+          }
+        }
+
+        document
+          .querySelectorAll("[data-chapter-checkbox]")
+          .forEach(function (checkbox) {
+            checkbox.addEventListener("change", function () {
+              var chapId = checkbox.getAttribute("data-chapter-checkbox");
+              var progress = loadProgress();
+              progress[chapId] = checkbox.checked;
+              saveProgress(progress);
+              renderProgress();
+            });
+          });
+
+        renderProgress();
+      })();
+    </script>
+  </body>
+</html>

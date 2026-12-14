@@ -1,0 +1,574 @@
+/* ==========================================================================
+   Manual Financiero Joven Argentina — Hoja de estilos compartida
+   ========================================================================== */
+
+:root {
+  --color-bg: #f7f5ef;
+  --color-bg-alt: #ffffff;
+  --color-text: #1f2430;
+  --color-text-soft: #4a5063;
+  --color-primary: #0f3d3e;      /* verde petróleo */
+  --color-primary-dark: #092728;
+  --color-accent: #f2a93b;       /* dorado/ámbar */
+  --color-accent-soft: #fdeccb;
+  --color-sky: #4ba3d3;          /* celeste argento */
+  --color-sky-soft: #e4f3fb;
+  --color-success: #2f8f4e;
+  --color-success-soft: #e4f6ea;
+  --color-danger: #c0392b;
+  --color-danger-soft: #fceae8;
+  --color-warning: #b8860b;
+  --color-warning-soft: #fff6e0;
+  --radius: 16px;
+  --shadow: 0 6px 20px rgba(15, 61, 62, 0.08);
+  --max-width: 840px;
+  --font-heading: 'Poppins', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-primary-dark);
+  line-height: 1.25;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; border-bottom: 3px solid var(--color-accent); padding-bottom: 0.3em; }
+h3 { font-size: 1.25rem; color: var(--color-primary); }
+
+p { margin: 0 0 1.1em; }
+
+a { color: var(--color-sky); }
+a:hover { color: var(--color-primary); }
+
+img, svg, canvas { max-width: 100%; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------------- Header / Nav ---------------- */
+
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand .emoji { font-size: 1.4rem; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.site-nav a {
+  color: #e9f2f0;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+/* ---------------- Portada / Hero ---------------- */
+
+.hero {
+  background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  padding: 60px 0 70px;
+  text-align: center;
+}
+
+.hero .container { max-width: 760px; }
+
+.hero .kicker {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: 2.4rem;
+  margin-top: 0;
+}
+
+.hero p.lead {
+  font-size: 1.15rem;
+  color: #dfe9e6;
+  max-width: 600px;
+  margin: 0 auto 1em;
+}
+
+.dedication {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(242,169,59,0.5);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin-top: 34px;
+  text-align: left;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #f4ead2;
+}
+
+.dedication strong { color: var(--color-accent); font-style: normal; }
+
+/* ---------------- Chapter index cards ---------------- */
+
+.toc {
+  padding: 50px 0 70px;
+}
+
+.toc h2 {
+  text-align: center;
+  border: none;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.chapter-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  text-decoration: none;
+  color: var(--color-text);
+  border: 1px solid #ece7d9;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(15,61,62,0.16);
+}
+
+.chapter-card .num {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter-card h3 { margin: 0 0 4px; color: var(--color-primary-dark); }
+.chapter-card p { margin: 0; color: var(--color-text-soft); font-size: 0.98rem; }
+.chapter-card .status {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.status.listo { background: var(--color-success-soft); color: var(--color-success); }
+.status.pronto { background: var(--color-warning-soft); color: var(--color-warning); }
+
+/* ---------------- Chapter content layout ---------------- */
+
+main.chapter {
+  padding: 36px 0 70px;
+}
+
+.chapter-hero {
+  background: var(--color-sky-soft);
+  border-radius: var(--radius);
+  padding: 26px 26px;
+  margin-bottom: 30px;
+  border-left: 6px solid var(--color-sky);
+}
+
+.chapter-hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--color-sky);
+  font-size: 0.85rem;
+}
+
+.chapter-hero h1 { margin-top: 6px; }
+
+.chapter-hero ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.chapter-nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); color: #fff; }
+.btn-outline { background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
+.btn-outline:hover { background: var(--color-primary); color: #fff; }
+
+/* ---------------- Callouts ---------------- */
+
+.callout {
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 24px 0;
+  border: 1px solid transparent;
+}
+
+.callout .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.callout p:last-child { margin-bottom: 0; }
+
+.callout-oro {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+.callout-oro .callout-title { color: #93650a; }
+
+.callout-alerta {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+.callout-alerta .callout-title { color: var(--color-danger); }
+
+.callout-ejemplo {
+  background: var(--color-sky-soft);
+  border-color: var(--color-sky);
+}
+.callout-ejemplo .callout-title { color: #1f6690; }
+
+.callout-dato {
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+}
+.callout-dato .callout-title { color: var(--color-success); }
+
+/* ---------------- Formula box ---------------- */
+
+.formula-box {
+  background: #0f3d3e;
+  color: #fdf7e8;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin: 22px 0;
+  overflow-x: auto;
+}
+
+.formula-box .formula-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.formula-box .formula {
+  font-size: 1.3rem;
+  font-family: 'Courier New', monospace;
+  margin: 6px 0 14px;
+  white-space: nowrap;
+}
+
+.formula-box .formula-vars {
+  font-size: 0.95rem;
+  color: #d9ece9;
+  margin: 0;
+}
+.formula-box .formula-vars li { margin-bottom: 4px; }
+
+/* ---------------- Tables ---------------- */
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-bg-alt);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.95rem;
+  min-width: 480px;
+}
+
+table.data-table th, table.data-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+table.data-table th {
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+table.data-table tr:nth-child(even) { background: #faf8f1; }
+table.data-table tr.highlight-row { background: var(--color-danger-soft); font-weight: 700; }
+
+/* ---------------- Chart container ---------------- */
+
+.chart-card {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.chart-card .chart-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+}
+
+.chart-container { position: relative; height: 300px; width: 100%; }
+
+/* ---------------- External link badge ---------------- */
+
+.external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-sky-soft);
+  color: var(--color-primary-dark) !important;
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  margin: 6px 8px 6px 0;
+  border: 1px solid var(--color-sky);
+}
+.external-link:hover { background: var(--color-sky); color: #fff !important; }
+.external-link::after { content: "↗"; }
+
+/* ---------------- Reto práctico ---------------- */
+
+.reto {
+  background: var(--color-primary-dark);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 26px;
+  margin: 40px 0;
+  position: relative;
+}
+
+.reto .reto-badge {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.reto h3 { color: #fff; margin-top: 4px; }
+.reto ol, .reto ul { padding-left: 20px; }
+.reto li { margin-bottom: 6px; }
+
+/* ---------------- Quiz ---------------- */
+
+.quiz-section {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin: 36px 0;
+  box-shadow: var(--shadow);
+}
+
+.quiz-question {
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed #d8d2bf;
+}
+.quiz-question:last-child { border-bottom: none; }
+
+.quiz-question .q-text {
+  font-weight: 700;
+  font-family: var(--font-heading);
+  margin-bottom: 12px;
+  color: var(--color-primary-dark);
+}
+
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #faf8f1;
+  border: 2px solid #e4ddc8;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.quiz-option:hover { border-color: var(--color-sky); }
+
+.quiz-option.correct {
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+  font-weight: 700;
+}
+
+.quiz-option.incorrect {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+
+.quiz-option[disabled] { cursor: default; }
+
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: var(--color-success-soft); color: #1f5e36; }
+.quiz-feedback.bad { background: var(--color-danger-soft); color: #7d241a; }
+
+.quiz-score {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-primary-dark);
+  background: var(--color-accent-soft);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 10px;
+}
+
+.quiz-reset {
+  display: block;
+  margin: 18px auto 0;
+}
+
+/* ---------------- Footer ---------------- */
+
+.site-footer {
+  background: var(--color-primary-dark);
+  color: #cfe3e0;
+  text-align: center;
+  padding: 26px 20px;
+  font-size: 0.9rem;
+}
+.site-footer a { color: var(--color-accent); }
+
+/* ---------------- Responsive ---------------- */
+
+@media (min-width: 640px) {
+  .chapter-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.8rem; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .hero { padding: 44px 0 50px; }
+  .hero h1 { font-size: 1.9rem; }
+  .site-nav { font-size: 0.82rem; }
+  .formula-box .formula { font-size: 1.05rem; white-space: normal; }
+}

@@ -1,0 +1,539 @@
+/* ==========================================================
+   Manual de finanzas personales para jóvenes argentinos
+   Hoja de estilos compartida de los capítulos
+   ========================================================== */
+
+:root {
+  --color-texto: #1f2933;
+  --color-fondo: #fbfaf7;
+  --color-superficie: #ffffff;
+  --color-primario: #0b6e4f;
+  --color-primario-suave: #e3f4ee;
+  --color-acento: #f4a261;
+  --color-alerta: #c0392b;
+  --color-alerta-suave: #fdecea;
+  --color-info: #1d4e89;
+  --color-info-suave: #e6eef9;
+  --color-regla: #7d5ba6;
+  --color-regla-suave: #f1ebfa;
+  --color-borde: #e4e1d9;
+  --radio: 14px;
+  --sombra: 0 2px 10px rgba(31, 41, 51, 0.07);
+  --fuente:
+    "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 18px; /* cuerpo de texto: mínimo 16-18px */
+  line-height: 1.75; /* interlineado cómodo para lectura larga */
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  color: #123b2f;
+  margin: 1.6em 0 0.6em;
+}
+h1 {
+  font-size: 2.1rem;
+  margin-top: 0;
+}
+h2 {
+  font-size: 1.6rem;
+  border-bottom: 3px solid var(--color-primario-suave);
+  padding-bottom: 0.3em;
+}
+h3 {
+  font-size: 1.3rem;
+}
+
+p,
+li {
+  margin: 0 0 1em;
+}
+ul,
+ol {
+  padding-left: 1.3em;
+}
+
+a {
+  color: var(--color-info);
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+code,
+.formula {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.95em;
+}
+/* ---------- Chapter index cards ---------- */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 2rem 0 3rem;
+}
+
+.chapter-card {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  border: 1px solid #eee;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.chapter-num {
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.chapter-card h3 {
+  margin: 0 0 0.3rem;
+  color: var(--color-primary-dark);
+  font-size: 1.15rem;
+}
+
+.chapter-card p {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 0.98rem;
+}
+/* ---------- Encabezado y navegación ---------- */
+.sitio-cabecera {
+  background: var(--color-primario);
+  color: #fff;
+  padding: 14px 20px;
+}
+.sitio-cabecera .wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.sitio-cabecera a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.sitio-cabecera nav a {
+  margin-left: 14px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+.sitio-cabecera nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ---------- Contenedor principal ---------- */
+.contenido {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+.capitulo-cabecera {
+  background: linear-gradient(135deg, #0b6e4f 0%, #1d4e89 100%);
+  color: #fff;
+  border-radius: var(--radio);
+  padding: 28px 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--sombra);
+}
+.capitulo-cabecera h1 {
+  color: #fff;
+  margin-bottom: 0.3em;
+}
+.capitulo-cabecera .numero {
+  display: inline-block;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.capitulo-cabecera p {
+  margin: 0;
+  opacity: 0.95;
+}
+
+.indice-capitulo {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 16px 22px;
+  margin-bottom: 28px;
+}
+.indice-capitulo ol {
+  margin: 0;
+}
+.indice-capitulo a {
+  text-decoration: none;
+}
+.indice-capitulo a:hover {
+  text-decoration: underline;
+}
+
+section.bloque {
+  margin-bottom: 36px;
+}
+
+/* ---------- Callouts ---------- */
+.callout {
+  border-radius: var(--radio);
+  padding: 18px 20px 14px;
+  margin: 22px 0;
+  border-left: 6px solid;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+.callout > :first-child {
+  margin-top: 0;
+}
+.callout > :last-child {
+  margin-bottom: 0;
+}
+.callout-titulo {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+.callout-regla {
+  border-color: var(--color-regla);
+  background: var(--color-regla-suave);
+}
+.callout-regla .callout-titulo {
+  color: var(--color-regla);
+}
+.callout-alerta {
+  border-color: var(--color-alerta);
+  background: var(--color-alerta-suave);
+}
+.callout-alerta .callout-titulo {
+  color: var(--color-alerta);
+}
+.callout-ejemplo {
+  border-color: var(--color-info);
+  background: var(--color-info-suave);
+}
+.callout-ejemplo .callout-titulo {
+  color: var(--color-info);
+}
+.callout-reto {
+  border-color: var(--color-acento);
+  background: #fff4e8;
+}
+.callout-reto .callout-titulo {
+  color: #b8651c;
+}
+
+/* ---------- Fórmulas ---------- */
+.formula-caja {
+  background: #101c1a;
+  color: #d8f3e8;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  overflow-x: auto;
+}
+.formula-caja .nombre {
+  display: block;
+  color: #f4c28f;
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.formula-caja .formula {
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.formula-caja .explica {
+  display: block;
+  font-family: var(--fuente);
+  font-size: 0.97rem;
+  color: #b9d8cb;
+  margin-top: 6px;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+  font-size: 1rem;
+}
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-borde);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--color-primario-suave);
+  color: #123b2f;
+}
+td.num,
+th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Gráficos y calculadora ---------- */
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  margin: 22px 0;
+  box-shadow: var(--sombra);
+}
+.grafico-contenedor {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+.campo input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 10px 12px;
+  border: 1px solid #bfc6c2;
+  border-radius: 10px;
+  background: #fff;
+}
+.campo small {
+  color: #5b6670;
+  font-size: 0.9rem;
+}
+.resultado {
+  background: var(--color-primario-suave);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+}
+.resultado strong {
+  color: #123b2f;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 600;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-primario);
+  color: #fff;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover {
+  background: #095b41;
+}
+.btn-secundario {
+  background: #fff;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+.btn-secundario:hover {
+  background: var(--color-primario-suave);
+}
+
+/* ---------- Quiz ---------- */
+.quiz-pregunta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+.quiz-pregunta legend,
+.quiz-pregunta .enunciado {
+  font-weight: 700;
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+  padding: 0;
+}
+.quiz-opcion {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: #fff;
+}
+.quiz-opcion:hover {
+  background: #f7f9f8;
+}
+.quiz-opcion input {
+  margin-top: 6px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.quiz-opcion.correcta {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+.quiz-opcion.incorrecta {
+  border-color: var(--color-alerta);
+  background: var(--color-alerta-suave);
+}
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  display: none;
+}
+.quiz-feedback.ok {
+  display: block;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+.quiz-feedback.mal {
+  display: block;
+  background: var(--color-alerta-suave);
+  color: #8e2418;
+}
+.quiz-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+.quiz-puntaje {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #123b2f;
+}
+
+/* ---------- Pie y navegación entre capítulos ---------- */
+.pie-capitulo {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--color-borde);
+}
+.pie-capitulo a {
+  font-weight: 600;
+}
+.pie-capitulo .pendiente {
+  color: #7a838c;
+  font-weight: 600;
+}
+.aviso-legal {
+  font-size: 0.95rem;
+  color: #5b6670;
+  margin-top: 24px;
+}
+
+/* ---------- Responsive (celular) ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  .capitulo-cabecera {
+    padding: 22px 18px;
+  }
+  .sitio-cabecera nav a {
+    margin-left: 0;
+    margin-right: 12px;
+  }
+  .grafico-contenedor {
+    height: 260px;
+  }
+  .formula-caja .formula {
+    white-space: normal;
+    word-break: break-word;
+  }
+}
